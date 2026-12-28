@@ -85,4 +85,27 @@ public class RecordGridHeaderTests {
 		Assert.Equal(140, RecordGrid.GetResizedWidth(100, 40, 20));
 		Assert.Equal(20, RecordGrid.GetResizedWidth(100, -200, 20));
 	}
+
+
+	/// <summary>見出しの内部だけを列クリックとして扱います。</summary>
+	[Fact]
+	public void HitTestHeaderColumn_ExcludesBoundaryAndBody() {
+		var columns = CreateColumns(100, 150);
+		Assert.Equal(0, RecordGrid.HitTestHeaderColumn(columns, 50, 10, 30, 0, 200));
+		Assert.Equal(-1, RecordGrid.HitTestHeaderColumn(columns, 99, 10, 30, 0, 200));
+		Assert.Equal(-1, RecordGrid.HitTestHeaderColumn(columns, 50, 30, 30, 0, 200));
+		Assert.Equal(1, RecordGrid.HitTestHeaderColumn(columns, 80, 10, 30, 120, 200));
+	}
+
+	/// <summary>同じ列では昇順と降順が切り替わり、別の列では昇順から始まります。</summary>
+	[Fact]
+	public void GetNextSortDirection_TogglesPrimaryColumn() {
+		var columns = CreateColumns(100, 100);
+		Assert.Equal(System.ComponentModel.ListSortDirection.Ascending, RecordGrid.GetNextSortDirection([], columns[0]));
+		var ascending = new[] { new RecordGridSortDescription(columns[0], System.ComponentModel.ListSortDirection.Ascending) };
+		Assert.Equal(System.ComponentModel.ListSortDirection.Descending, RecordGrid.GetNextSortDirection(ascending, columns[0]));
+		Assert.Equal(System.ComponentModel.ListSortDirection.Ascending, RecordGrid.GetNextSortDirection(ascending, columns[1]));
+		var descending = new[] { new RecordGridSortDescription(columns[0], System.ComponentModel.ListSortDirection.Descending) };
+		Assert.Equal(System.ComponentModel.ListSortDirection.Ascending, RecordGrid.GetNextSortDirection(descending, columns[0]));
+	}
 }
