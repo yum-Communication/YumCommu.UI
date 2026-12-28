@@ -62,4 +62,27 @@ public class RecordGridHeaderTests {
 	public void LayoutHeader_NullColumns_Throws() {
 		Assert.Throws<ArgumentNullException>(() => RecordGrid.LayoutHeader(null!, 0, 100));
 	}
+
+	/// <summary>見出しの境界だけを対象列として検出します。</summary>
+	[Fact]
+	public void HitTestColumnBoundary_DetectsVisibleHeaderEdge() {
+		var columns = CreateColumns(100, 150, 80);
+		Assert.Equal(0, RecordGrid.HitTestColumnBoundary(columns, 103, 10, 30, 0, 300));
+		Assert.Equal(-1, RecordGrid.HitTestColumnBoundary(columns, 103, 30, 30, 0, 300));
+		Assert.Equal(-1, RecordGrid.HitTestColumnBoundary(columns, 90, 10, 30, 0, 300));
+		Assert.Equal(-1, RecordGrid.HitTestColumnBoundary(columns, 250, 10, 30, 0, 200));
+	}
+
+	/// <summary>横スクロール後も画面内の列境界を検出します。</summary>
+	[Fact]
+	public void HitTestColumnBoundary_WithHorizontalOffset() {
+		Assert.Equal(1, RecordGrid.HitTestColumnBoundary(CreateColumns(100, 150, 80), 130, 10, 30, 120, 200));
+	}
+
+	/// <summary>ドラッグ後の幅は列の最小幅を下回りません。</summary>
+	[Fact]
+	public void GetResizedWidth_ClampsToMinWidth() {
+		Assert.Equal(140, RecordGrid.GetResizedWidth(100, 40, 20));
+		Assert.Equal(20, RecordGrid.GetResizedWidth(100, -200, 20));
+	}
 }
