@@ -45,12 +45,14 @@ public sealed partial class RecordGrid: Control {
 		DetachScrollParts();
 		if (_canvas is not null) {
 			_canvas.Draw -= Canvas_Draw;
+			_canvas.PointerPressed -= Canvas_PointerPressed;
 		}
 
 		_canvas = GetTemplateChild("PART_Canvas") as CanvasControl;
 
 		if (_canvas is not null) {
 			_canvas.Draw += Canvas_Draw;
+			_canvas.PointerPressed += Canvas_PointerPressed;
 			_canvas.Invalidate();
 		}
 		AttachScrollParts();

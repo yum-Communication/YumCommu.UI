@@ -97,15 +97,19 @@ public sealed partial class RecordGrid {
 					for (int k = 0; k < columnCells.Count; k++) {
 						HeaderCell cell = columnCells[k];
 						RecordGridColumn column = Columns[cell.ColumnIndex];
+						bool selected = row.ViewIndex == _selectedRowIndex && (SelectionMode == RecordGridSelectionMode.Row || cell.ColumnIndex == _selectedColumnIndex);
 
-						if (column.Background is SolidColorBrush background) {
+						if (selected) {
+							session.FillRectangle(new Rect(cell.X, top, cell.Width, rowHeight), ToColor(SelectionBackground, Colors.Blue));
+						}
+						else if (column.Background is SolidColorBrush background) {
 							session.FillRectangle(new Rect(cell.X, top, cell.Width, rowHeight), background.Color);
 						}
 
 						string text = record is null ? string.Empty : column.FormatValue(column.GetValue(record));
 						if (text.Length > 0) {
 							var textRect = new Rect(cell.X + 4, top, Math.Max(0, cell.Width - 8), rowHeight);
-							session.DrawText(text, textRect, ToColor(column.Foreground, defaultForeground), formats[k]);
+							session.DrawText(text, textRect, selected ? ToColor(SelectionForeground, Colors.White) : ToColor(column.Foreground, defaultForeground), formats[k]);
 						}
 					}
 

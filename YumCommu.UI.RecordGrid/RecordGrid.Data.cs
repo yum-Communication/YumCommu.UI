@@ -39,7 +39,7 @@ public sealed partial class RecordGrid {
 	/// データの変更通知とビューの変更通知を購読する。
 	/// </summary>
 	private void InitializeData() {
-		_view.Changed += (_, _) => _canvas?.Invalidate();
+		_view.Changed += (_, _) => { ClearSelection(); _canvas?.Invalidate(); };
 		Loaded += (_, _) => ObserveItemsSource(ItemsSource);
 		Unloaded += (_, _) => ObserveItemsSource(null);
 	}

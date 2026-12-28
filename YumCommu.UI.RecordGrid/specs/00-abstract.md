@@ -1,4 +1,4 @@
-# YumCommu.UI.RecordGrid
+﻿# YumCommu.UI.RecordGrid
 
 データの一覧を表示・編集できるWinUI3コントロール
 
@@ -32,6 +32,13 @@
 - スクロールバーは常時表示され、非表示にすることはできない
 
 ## 機能
+
+- `SelectionMode` で行単位 (`Row`, 既定) またはセル単位 (`Cell`) の単一選択を設定する。複数選択はしない
+- 一覧エリアの行・セルをクリックすると選択する。同じ位置を再度クリックしても選択状態は変わらない
+- `SelectedRowIndex` は表示行番号、`SelectedRecord` は行オブジェクト、`SelectedCell` は表示行番号と列番号を返す。未選択時の行番号は -1、行オブジェクトとセルは null。行単位では `SelectedCell` は null
+- `Select` と `ClearSelection` で選択を操作できる。選択状態が変わるたびに `SelectionChanged` が発生する
+- `SelectionBackground` と `SelectionForeground` で選択部分の背景色と文字色を設定する。SolidColorBrush を使用する
+- 選択方式の変更、データの更新、並べ替え、フィルタによる表示行の変更では選択を解除する
 
 - 各列には、幅初期値、見出し、左寄せ/右寄せ/中央、値を取得するデリゲートを設定できる
 - 表示される部分だけをレンダリングし、できるだけ高速に動作するようにする
