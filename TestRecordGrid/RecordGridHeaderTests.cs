@@ -86,6 +86,7 @@ public class RecordGridHeaderTests {
 		Assert.Equal(20, RecordGrid.GetResizedWidth(100, -200, 20));
 	}
 
+
 	/// <summary>見出しの内部だけを列クリックとして扱います。</summary>
 	[Fact]
 	public void HitTestHeaderColumn_ExcludesBoundaryAndBody() {
